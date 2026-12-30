@@ -81,10 +81,10 @@ fn detect(args: &Args) -> String {
     model.set_threads(args.number("threads", 4));
     let pcm = read_pcm(&mut std::io::stdin().lock(), DETECT);
     let candidates: Vec<&str> = args.get("candidates").unwrap_or("").split(',').filter(|c| !c.is_empty()).collect();
-    match model.detect(&pcm, &candidates) {
-        Some((language, p)) => format!("{{\"language\":{},\"p\":{p:.4}}}", json(&language)),
-        None => "{\"language\":null,\"p\":0}".into(),
-    }
+    // Seconds of speech, not of recording: a caller trusts a guess from two words less than one from ten.
+    let speech = model.speech_ranges(&pcm).map_or(0, |r| r.iter().map(|(a, b)| b - a).sum::<usize>()) as f64 / RATE as f64;
+    let (language, p) = model.detect(&pcm, &candidates).map_or(("null".into(), 0.0), |(l, p)| (json(&l), p));
+    format!("{{\"language\":{language},\"p\":{p:.4},\"speech\":{speech:.2}}}")
 }
 
 fn transcribe(args: &Args) -> String {

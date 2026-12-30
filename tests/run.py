@@ -97,6 +97,7 @@ def main() -> None:
             r = run("detect", "--lid", model("tinylid.bin.gz"), "--vad", model("silero_vad.onnx.gz"), pcm=pcm)
             found = json.loads(r.stdout.decode("utf-8")) if r.returncode == 0 else {"language": r.stderr.decode()[:200]}
             check(f"detect {row['language']}", (found["language"] or "").split("-")[0] == row["language"].split("-")[0], json.dumps(found))
+            check(f"speech heard in {row['clip']}", 1 < found.get("speech", 0) <= len(pcm) / 32000 + 0.1)
     print(f"speed: {audio / spent:.0f}x real time over {audio:.0f}s of audio", flush=True)
     check("faster than real time", spent < audio)
 

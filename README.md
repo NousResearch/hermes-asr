@@ -7,7 +7,7 @@ words it dropped. One static program of about 1 MB, nothing to install, for Wind
 ```sh
 # which language is it? (first 30 seconds)
 hermes-asr detect --lid tinylid.bin --vad silero_vad.onnx < audio.pcm
-{"language":"en","p":0.9991}
+{"language":"en","p":0.9991,"speech":1.18}
 
 # transcribe it
 hermes-asr transcribe --model en-ru-uk.tzf --vad silero_vad.onnx --language en < audio.pcm
