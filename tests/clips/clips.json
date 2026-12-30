@@ -1,0 +1,134 @@
+[
+ {
+  "clip": "en.wav",
+  "language": "en",
+  "reference": "twentieth century research has shown that there are two pools of genetic variation hidden and expressed",
+  "limit": 0.07
+ },
+ {
+  "clip": "es.wav",
+  "language": "es",
+  "reference": "no ha podido tomarse medicamentos para aliviar el dolor porque está prohibido su uso en los juegos",
+  "limit": 0.05
+ },
+ {
+  "clip": "fr.wav",
+  "language": "fr",
+  "reference": "giancarlo fisichella a perdu le contrôle de sa voiture et a terminé la course peu après le démarrage",
+  "limit": 0.1
+ },
+ {
+  "clip": "de.wav",
+  "language": "de",
+  "reference": "diese paare können sich für einen adoptionsplan für ihr baby entscheiden",
+  "limit": 0.05
+ },
+ {
+  "clip": "pt.wav",
+  "language": "pt",
+  "reference": "nos arquipélagos e lagos você não precisa necessariamente de um iate",
+  "limit": 0.05
+ },
+ {
+  "clip": "it.wav",
+  "language": "it",
+  "reference": "l'incidente è avvenuto in alta montagna e si ritiene sia stato causato da fuoco nemico",
+  "limit": 0.05
+ },
+ {
+  "clip": "ru.wav",
+  "language": "ru",
+  "reference": "согласно ядерному управлению японии на заводе были обнаружены радиоактивный цезий и йод",
+  "limit": 0.1
+ },
+ {
+  "clip": "uk.wav",
+  "language": "uk",
+  "reference": "такі батьки можуть вирішити створити для своєї дитини план всиновлення",
+  "limit": 0.1
+ },
+ {
+  "clip": "pl.wav",
+  "language": "pl",
+  "reference": "przed pojawieniem się oddziałów wojskowych haiti nie doświadczyło problemów związanych z tą chorobą od czasów xix stulecia",
+  "limit": 0.05
+ },
+ {
+  "clip": "zh.wav",
+  "language": "zh-Hans",
+  "reference": "起初，他被送往位于大雅茅斯的詹姆斯·佩吉特医院进行救治。",
+  "limit": 0.05
+ },
+ {
+  "clip": "ja.wav",
+  "language": "ja",
+  "reference": "群島や湖では、必ずしもヨットは必要ありません。",
+  "limit": 0.05
+ },
+ {
+  "clip": "ko.wav",
+  "language": "ko",
+  "reference": "그래도 관계자의 조언을 듣고 모든 표지판을 지키고 안전 경고에 세심한 주의를 기울여야 합니다",
+  "limit": 0.05
+ },
+ {
+  "clip": "hi.wav",
+  "language": "hi",
+  "reference": "सबसे नज़दीकी सिरे पर क्रस्ट की मोटाई करीब 70 किलोमीटर है और सबसे दूर के सिरे पर यह 100 किलोमीटर है",
+  "limit": 0.11
+ },
+ {
+  "clip": "ar.wav",
+  "language": "ar",
+  "reference": "لا تشوه الموقع بوضع علامات أو الكتابات الخادشة على الجدران في المباني",
+  "limit": 0.05
+ },
+ {
+  "clip": "tr.wav",
+  "language": "tr",
+  "reference": "piramit ses ve ışık gösterisi çocuklar için bölgedeki en ilginç şeylerden biridir",
+  "limit": 0.05
+ },
+ {
+  "clip": "vi.wav",
+  "language": "vi",
+  "reference": "đối với springboks trận này đã giúp đội tuyển kết thúc chuỗi thua 5 trận liền",
+  "limit": 0.13
+ },
+ {
+  "clip": "id.wav",
+  "language": "id",
+  "reference": "orang-orang sekarang menulis pesan di layar komputer tidak pernah harus menggunakan rautan",
+  "limit": 0.05
+ },
+ {
+  "clip": "nl.wav",
+  "language": "nl",
+  "reference": "sneeuwstormen ijsstormen en stofstormen zijn onder andere voorbeelden van regionale en seizoensgebonden extreme weersverschijnselen",
+  "limit": 0.06
+ },
+ {
+  "clip": "nl-long-0.wav",
+  "language": "nl",
+  "reference": "volgens angel 2006 kunnen organisaties beter presteren met een aanpak op basis van het continuümmodel varkens dragen de ziekte bij zich en dragen het via muggen over op mensen bij een verkeersstroom wordt gekeken naar de bewegingen van individuele bestuurders en voertuigen tussen twee punten en de interacties die plaatsvinden tussen de individuen",
+  "limit": 0.07
+ },
+ {
+  "clip": "nl-long-1.wav",
+  "language": "nl",
+  "reference": "vanaf boekjaar 2005 financierde het congres het initiatief tegen obsceniteit en verklaarde dat de fbi tien agenten moet inzetten op volwassenenpornografie des te minder stress des te positiever de aanwezige levenskracht ieder mens is in staat tevredenheid en totale rust te bereiken er wordt met name gesteld dat niemand een leugen kan herkennen door op enkel op micro-expressies te letten",
+  "limit": 0.08
+ },
+ {
+  "clip": "nl-long-2.wav",
+  "language": "nl",
+  "reference": "de officiële munt van de falklandeilanden is het falklandeilands pond fkp. de waarde ligt ongeveer op één brits pond gbp oliver sacks beschreef in zijn essay the president's speech hoe het kan dat mensen die spraak niet kunnen begrijpen vanwege hersenbeschadiging de oprechtheid ervan toch nauwkeurig kunnen inschatten het kan ook handig zijn om een wild card te kopen deze bieden of toegang tot bepaalde delen van parken in zuid-afrika of tot alle nationale parken in zuid-afrika",
+  "limit": 0.14
+ },
+ {
+  "clip": "nl-long-3.wav",
+  "language": "nl",
+  "reference": "de aankondiging kwam na een telefonisch overleg tussen trump en de turkse president recep tayyip erdoğan vorige week kondigde meti aan dat apple 34 aanvullende incidenten met oververhitting had gemeld die het bedrijf niet ernstig' noemde de helikopter crashte hoog in bergachtig terrein en het wordt vermoed dat deze veroorzaakt is door vijandig vuur",
+  "limit": 0.12
+ }
+]

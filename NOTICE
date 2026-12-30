@@ -1,0 +1,8 @@
+hermes-asr
+Copyright 2026 Nous Research. Licensed under the Apache License 2.0.
+
+Contains tinyasr (https://github.com/dkaraush/tinyasr), licensed under the Apache License 2.0, modified by the
+files in patches/.
+
+Test clips are from FLEURS (https://huggingface.co/datasets/google/fleurs), licensed under CC BY 4.0, converted to
+16-bit WAV; the nl-long clips join several recordings.

@@ -1,0 +1,116 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  vendor:
+    name: Vendored source matches upstream plus patches
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: ./vendor.sh && git add -A vendor && git diff --cached --exit-code --stat -- vendor
+
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-musl, runner: ubuntu-24.04 }
+          - { target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm }
+          - { target: x86_64-apple-darwin, runner: macos-15-intel }
+          - { target: aarch64-apple-darwin, runner: macos-15 }
+          - { target: x86_64-pc-windows-msvc, runner: windows-2025 }
+          - { target: aarch64-pc-windows-msvc, runner: windows-11-arm }
+    env:
+      # Static Linux and Windows programs: no libc or VC++ runtime to install.
+      CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS: -C target-feature=+crt-static
+      CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_RUSTFLAGS: -C target-feature=+crt-static
+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
+      CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
+      MACOSX_DEPLOYMENT_TARGET: '12.0'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain
+        run: |
+          rustup toolchain install "$(cat rust-toolchain)" --profile minimal --target ${{ matrix.target }}
+          rustup default "$(cat rust-toolchain)"
+      - name: Build
+        run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Stage
+        run: |
+          exe=hermes-asr; [ "$RUNNER_OS" = Windows ] && exe=hermes-asr.exe
+          mkdir -p stage dist
+          cp "target/${{ matrix.target }}/release/$exe" LICENSE NOTICE stage/
+          echo "BIN=stage/$exe" >> "$GITHUB_ENV"
+          name="hermes-asr-$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)-${{ matrix.target }}"
+          if [ "$RUNNER_OS" = Windows ]; then (cd stage && 7z a -tzip "../dist/$name.zip" .); else tar -czf "dist/$name.tar.gz" -C stage .; fi
+          ls -l stage dist
+      - name: Test on real speech
+        run: python3 tests/run.py "$BIN" ${{ matrix.target == 'x86_64-unknown-linux-musl' && '--all-packs' || '' }}
+      - name: No shared libraries needed
+        if: runner.os == 'Linux'
+        run: |
+          file "$BIN"
+          docker run --rm -v "$PWD/stage:/s:ro" alpine:3 /s/hermes-asr --version
+          docker run --rm -v "$PWD/stage:/s:ro" debian:10-slim /s/hermes-asr --version
+      - name: A 2008 processor without AVX still transcribes
+        if: matrix.target == 'x86_64-unknown-linux-musl'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-user > /dev/null
+          tail -c +45 tests/clips/en.wav | qemu-x86_64 -cpu Nehalem "$BIN" transcribe --model .models/en-ru-uk.tzf --vad .models/silero_vad.onnx --language en | tee /dev/stderr | grep -q 'Twentieth Century'
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: Publish the release
+    if: github.ref_type == 'tag'
+    needs: [vendor, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Check the tag names this version
+        run: test "$GITHUB_REF_NAME" = "v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)"
+      - run: cd dist && sha256sum -- * > SHA256SUMS && cat SHA256SUMS
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "hermes-asr $GITHUB_REF_NAME" --notes "Speech recognition program for Hermes Agent. Checksums are in SHA256SUMS."
+        env:
+          GH_TOKEN: ${{ github.token }}
