@@ -6,6 +6,10 @@ use std::process::exit;
 
 use tinyasr::{DEFAULT_BEAM, Models, Transcription, lid};
 
+#[cfg(target_env = "musl")]
+#[global_allocator]
+static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 const USAGE: &str = "usage:
   hermes-asr --version
   hermes-asr detect --lid FILE --vad FILE [--candidates en,ru,...] [--threads N] < pcm_s16le_16k_mono

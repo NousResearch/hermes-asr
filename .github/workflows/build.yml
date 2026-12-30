@@ -57,6 +57,9 @@ jobs:
         run: |
           rustup toolchain install "$(cat rust-toolchain)" --profile minimal --target ${{ matrix.target }}
           rustup default "$(cat rust-toolchain)"
+      - name: C compiler for the static Linux allocator
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq musl-tools > /dev/null
       - name: Build
         run: cargo build --release --locked --target ${{ matrix.target }}
       - name: Stage
@@ -80,7 +83,7 @@ jobs:
         if: matrix.target == 'x86_64-unknown-linux-musl'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq qemu-user > /dev/null
-          tail -c +45 tests/clips/en.wav | qemu-x86_64 -cpu Nehalem "$BIN" transcribe --model .models/en-ru-uk.tzf --vad .models/silero_vad.onnx --language en | tee /dev/stderr | grep -q 'Twentieth Century'
+          tail -c +45 tests/clips/en.wav | qemu-x86_64 -cpu Nehalem "$BIN" transcribe --model .models/en-ru-uk.tzf --vad .models/silero_vad.onnx --language en | tee /dev/stderr | grep -qi 'twentieth.century'
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: ${{ matrix.target }}

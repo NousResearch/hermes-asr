@@ -2,7 +2,7 @@
 
 The speech-to-text program [Hermes Agent](https://github.com/NousResearch/hermes-agent) runs on your machine. It is a
 small command-line wrapper around [tinyasr](https://github.com/dkaraush/tinyasr) by Telegram, with three fixes for
-words it dropped. One static program of about 1 MB, no dependencies, for Windows, macOS and Linux on Intel and ARM.
+words it dropped. One static program of about 1 MB, nothing to install, for Windows, macOS and Linux on Intel and ARM.
 
 ```sh
 # which language is it? (first 30 seconds)

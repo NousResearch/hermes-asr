@@ -16,3 +16,7 @@ lto = "thin"
 codegen-units = 1
 panic = "abort"
 strip = true
+
+# musl's own allocator halves the speed of the static Linux builds.
+[target.'cfg(target_env = "musl")'.dependencies]
+mimalloc = { version = "0.1", default-features = false }
